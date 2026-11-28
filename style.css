@@ -1,0 +1,163 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 48px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background: #f3f5fb;
+    color: #20243a;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+.container {
+    width: min(100%, 560px);
+    padding: 36px;
+    border: 1px solid #e8eaf2;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 18px 50px rgb(34 42 79 / 9%);
+}
+
+h1 {
+    margin: 0 0 26px;
+    font-size: clamp(1.7rem, 5vw, 2.15rem);
+    letter-spacing: -0.04em;
+}
+
+form {
+    display: flex;
+    gap: 10px;
+}
+
+form input[type="text"] {
+    min-width: 0;
+    flex: 1;
+    padding: 13px 15px;
+    border: 1px solid #dfe2ed;
+    border-radius: 10px;
+    outline: none;
+    background: #fafbfe;
+    color: inherit;
+    font: inherit;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+form input[type="text"]::placeholder {
+    color: #969bad;
+}
+
+form input[type="text"]:focus {
+    border-color: #6758d6;
+    box-shadow: 0 0 0 3px rgb(103 88 214 / 14%);
+}
+
+form button {
+    padding: 0 19px;
+    border: 0;
+    border-radius: 10px;
+    background: #6758d6;
+    color: #fff;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+    transition: background 160ms ease, transform 160ms ease;
+}
+
+form button:hover {
+    transform: translateY(-1px);
+    background: #5748c4;
+}
+
+form button:focus-visible,
+.delete:focus-visible {
+    outline: 3px solid rgb(103 88 214 / 35%);
+    outline-offset: 3px;
+}
+
+#tarefas {
+    display: grid;
+    gap: 10px;
+    margin: 24px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+#tarefas li {
+    min-height: 58px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 12px 14px;
+    border: 1px solid #eceef5;
+    border-radius: 12px;
+    background: #fff;
+    transition: border-color 160ms ease, background 160ms ease;
+}
+
+#tarefas li:hover {
+    border-color: #d8d3f5;
+    background: #fcfbff;
+}
+
+#tarefas .check {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    margin: 0;
+    accent-color: #6758d6;
+    cursor: pointer;
+}
+
+#tarefas .check + span {
+    min-width: 0;
+    flex: 1;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+}
+
+#tarefas .check:checked + span {
+    color: #969bad;
+    text-decoration: line-through;
+}
+
+#tarefas .delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    padding: 6px;
+    border-radius: 8px;
+    color: #969bad;
+    cursor: pointer;
+    transition: color 160ms ease, background 160ms ease;
+}
+
+#tarefas .delete:hover {
+    background: #fff0f0;
+    color: #d94b55;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 24px 14px;
+    }
+
+    .container {
+        padding: 25px 20px;
+        border-radius: 16px;
+    }
+
+    form {
+        flex-direction: column;
+    }
+
+    form button {
+        min-height: 46px;
+    }
+}
